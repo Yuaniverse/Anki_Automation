@@ -1,0 +1,4 @@
+cmd
+cd C:\Users\esp02\Desktop\Anki_Automation
+python add_to_anki.py
+pyinstaller --onefile --noconsole add_to_anki.py

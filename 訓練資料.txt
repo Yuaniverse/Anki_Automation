@@ -1,0 +1,124 @@
+Example 1:
+Input:
+**So on**, adverb, 等等、如此類推，表示列舉事物時，後面還有類似的東西，但不再一一列舉。常用於非正式或口語表達中，與 "and so forth" 意思接近。  
+
+**同義詞**:  
+- And so forth  
+- And the like  
+
+**例句**:  
+- This store sells clothes, shoes, bags, and so on. (這家店賣衣服、鞋子、包包等等。)  
+- She loves outdoor activities like hiking, camping, and so on. (她喜歡戶外活動，比如健行、露營等等。)  
+
+**用法說明**:  
+"So on" 常用於口語或非正式書面語中，放在列舉最後，用來表示不完全列舉的事物。更正式的場合會使用 "and so forth" 或 "and the like"。
+
+Output:
+Front:
+{{c1::So on}}, {{c2::adverb, 等等、如此類推，表示列舉事物時，後面還有類似的東西，但不再一一列舉。常用於非正式或口語表達中，與 "and so forth" 意思接近。<br><br>同義詞:<br><ul><li>- And so forth</li><li>- And the like</li></ul>}}
+Back:
+例句:<br>- This store sells clothes, shoes, bags, and so on. (這家店賣衣服、鞋子、包包等等。)<br>- She loves outdoor activities like hiking, camping, and so on. (她喜歡戶外活動，比如健行、露營等等。)<br>•*用法說明:<br>"So on" 常用於口語或非正式書面語中，放在列舉最後，用來表示不完全列舉的事物。更正式的場合會使用 "and so forth" 或 "and the like"。
+
+
+Example 2:
+Input:
+**Aura**, noun, 氣場、氛圍，指圍繞某人或某物的一種特殊的氣息或感覺，可以是實際的（如光環）或抽象的（如某種氛圍或印象）。
+
+**同義詞**:  
+Atmosphere, Vibe  
+
+**例句**:  
+1. She has an aura of confidence that draws people to her.  
+（她散發出一種自信的氣場，吸引了周圍的人。）  
+2. The old house had an eerie aura that made everyone feel uneasy.  
+（這棟老房子有一種怪異的氛圍，讓每個人都感到不安。）  
+
+**通常用法**:  
+- 描述一個人或地方給人的感覺或印象，例如"an aura of mystery"（神秘的氣息）。  
+- 有時也用於醫學或精神領域，描述癲癇發作前的感覺。
+
+Output:
+Front:
+{{c1::Aura}}, {{c2::noun, 氣場、氛圍，指圍繞某人或某物的一種特殊的氣息或感覺，可以是實際的（如光環）或抽象的（如某種氛圍或印象）。<br><br>同義詞:<br><ul><li>Atmosphere</li><li>Vibe</li></ul>}}
+Back:
+例句:<br>1. She has an aura of confidence that draws people to her.<br>（她散發出一種自信的氣場，吸引了周圍的人。）<br>2. The old house had an eerie aura that made everyone feel uneasy.<br>（這棟老房子有一種怪異的氛圍，讓每個人都感到不安。）<br>通常用法:<br>- 描述一個人或地方給人的感覺或印象，例如"an aura of mystery"（神秘的氣息）。<br>- 有時也用於醫學或精神領域，描述癲癇發作前的感覺。
+
+
+Example 3:
+Input:
+**Venture, noun and verb, 冒險、冒險事業；冒險進行，**指一個可能有風險但有潛在回報的行動、計畫或企業；作為動詞，指冒險嘗試或前往某地。
+
+---
+
+**同義詞:**  
+Noun: Enterprise, Undertaking  
+Verb: Risk, Dare  
+
+---
+
+**例句:**  
+1. Noun: Starting a new business is always a risky venture.  
+(創立新事業總是一項充滿風險的冒險事業。)  
+
+2. Verb: He decided to venture into the dense forest despite the warnings.  
+(儘管有警告，他還是決定冒險進入茂密的森林。)  
+
+---
+
+**通常使用:**  
+1. **商業:** 描述創業、投資等帶有風險的計畫或企業，例如「創業冒險」或「風險投資」（venture capital）。  
+2. **冒險:** 指探索未知的事物或地方，例如冒險進入新領域或挑戰自己的極限。  
+3. 常搭配表達風險的詞語，例如“risky venture”或“bold venture”。
+
+Output:
+Front:
+{{c1::Venture}}, {{c2::noun and verb, 冒險、冒險事業；冒險進行，指一個可能有風險但有潛在回報的行動、計畫或企業；作為動詞，指冒險嘗試或前往某地。<br><br>同義詞:<br><ul><li>Noun: Enterprise, Undertaking</li><li>Verb: Risk, Dare</li></ul>}}
+Back:
+例句:<br>1. Noun: Starting a new business is always a risky venture.<br>(創立新事業總是一項充滿風險的冒險事業。)<br>2. Verb: He decided to venture into the dense forest despite the warnings.<br>(儘管有警告，他還是決定冒險進入茂密的森林。)<br>通常使用:<br>1. 商業: 描述創業、投資等帶有風險的計畫或企業，例如「創業冒險」或「風險投資」（venture capital）。<br>2. 冒險: 指探索未知的事物或地方，例如冒險進入新領域或挑戰自己的極限。<br>3. 常搭配表達風險的詞語，例如“risky venture”或“bold venture”。
+
+
+Example 4:
+Input:
+Hypothetically, adverb, 假設地、理論上，表示一種基於假設或想像的情況，通常用於討論某些可能性或不確定的情境。
+
+同義詞: 
+Theoretically, Supposedly
+
+例句:  
+If we could hypothetically travel at the speed of light, what would happen?  
+(假設我們可以以光速旅行，會發生什麼事？)
+
+用法:  
+常用在討論假設情境、推測或理論情境，尤其在學術或哲學討論中，用來表達尚未被驗證或純屬想像的情況。
+
+Output:
+Front:
+{{c1::Hypothetically}}, {{c2::adverb, 假設地、理論上，表示一種基於假設或想像的情況，通常用於討論某些可能性或不確定的情境。<br><br>同義詞:<br><ul><li>Theoretically</li><li>Supposedly</li></ul>}}
+Back:
+例句:<br>If we could hypothetically travel at the speed of light, what would happen?<br>(假設我們可以以光速旅行，會發生什麼事？)<br>用法:<br>常用在討論假設情境、推測或理論情境，尤其在學術或哲學討論中，用來表達尚未被驗證或純屬想像的情況。
+
+
+Example 5:
+Input:
+Habit, noun, 習慣，指一個人經常做的事情，通常是不經意間形成的固定模式，可以是好習慣或壞習慣。
+
+同義詞: 
+Routine, Custom
+
+例句:  
+1. I have a habit of drinking coffee every morning.  
+(我有每天早上喝咖啡的習慣。)  
+
+2. Breaking a bad habit takes time and effort.  
+(改掉壞習慣需要時間和努力。)
+
+通常用法:  
+- Habit 常用於描述個人的行為模式，可以是日常生活中的行為，也可以是性格特徵的一部分。  
+- 形容好習慣時常搭配 “good habit”，壞習慣則用 “bad habit”。  
+- 另外，搭配動詞 “form” 或 “develop” 表示養成習慣，搭配 “break” 表示改掉習慣。
+
+Output:
+Front:
+{{c1::Habit}}, {{c2::noun, 習慣，指一個人經常做的事情，通常是不經意間形成的固定模式，可以是好習慣或壞習慣。<br><br>同義詞:<br><ul><li>Routine</li><li>Custom</li></ul>}}
+Back:
+例句:<br>1. I have a habit of drinking coffee every morning.<br>(我有每天早上喝咖啡的習慣。)<br>2. Breaking a bad habit takes time and effort.<br>(改掉壞習慣需要時間和努力。)<br>通常用法:<br>- Habit 常用於描述個人的行為模式，可以是日常生活中的行為，也可以是性格特徵的一部分。<br>- 形容好習慣時常搭配 “good habit”，壞習慣則用 “bad habit”。<br>- 另外，搭配動詞 “form” 或 “develop” 表示養成習慣，搭配 “break” 表示改掉習慣。
