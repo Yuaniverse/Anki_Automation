@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A single-purpose Windows desktop tool that turns LLM-generated English vocabulary explanations (in Traditional Chinese) into Anki cloze cards. The user copies an AI's word explanation to the clipboard, runs the tool, and a card is created in Anki via AnkiConnect — complete with English TTS audio of the word.
+A single-purpose Windows desktop tool that turns LLM-generated English vocabulary explanations (in Traditional Chinese) into Anki cloze cards. The user prompts an LLM to explain a word **as structured JSON** (schema below), copies that JSON to the clipboard, runs the tool, and a card is created in Anki via AnkiConnect — complete with English TTS audio of the word.
 
 The whole pipeline lives in [add_to_anki.py](add_to_anki.py); there is no package structure.
+
+> **Design note:** the tool used to heuristically *parse* free-form Markdown the LLM produced. That was fragile (every LLM wording change needed a new rule). The structure now lives in the LLM's output contract (a fixed JSON schema), so the tool only validates, fills a template, and imports — no guessing.
 
 ## Commands
 
@@ -14,45 +16,54 @@ The whole pipeline lives in [add_to_anki.py](add_to_anki.py); there is no packag
 # Run against current clipboard contents (Anki must be open with AnkiConnect)
 python add_to_anki.py
 
-# Run the formatter test harness — writes parsed front/back HTML to out.txt
+# Run the render test harness — feeds sample JSON, writes front/back HTML to out.txt
 python test_examples.py
 
-# Standalone TTS smoke test — generates test_david.wav
+# Standalone TTS smoke test — generates test_david.wav (legacy SAPI5 check)
 python tts_test.py
 
 # Build the distributable exe (output in dist/add_to_anki.exe)
-pyinstaller --onefile --noconsole add_to_anki.py
+# --collect-all edge_tts is required, or the bundled exe crashes at runtime on missing modules
+python -m PyInstaller --onefile --noconsole --collect-all edge_tts add_to_anki.py
 ```
 
 `run_anki.bat` just launches the prebuilt `dist/add_to_anki.exe` — this is how the user runs it day-to-day (via a desktop shortcut).
 
-There is no automated test runner; `test_examples.py` is a manual eyeball check — run it and inspect `out.txt` after changing parsing logic.
+There is no automated test runner; `test_examples.py` is a manual eyeball check — run it and inspect `out.txt` after changing the render/parse logic.
 
 ## Architecture
 
 The flow in `add_to_anki.py` is linear (`__main__` at the bottom):
 
-1. **`get_clipboard_text()`** — reads the AI explanation from the clipboard via `pyperclip`.
-2. **`format_to_anki(note_text)`** — the core parser. Returns `(word, front_html, back_html)`.
-3. **`add_to_anki(...)`** — POSTs an `addNotes` payload to AnkiConnect at `http://127.0.0.1:8765`.
+1. **`get_clipboard_text()`** — reads the clipboard via `pyperclip`.
+2. **`parse_card_json(raw)`** — tolerant JSON parse (strips ```` ```json ```` fences and surrounding noise; falls back to first-`{`..last-`}`). Returns the card dict.
+3. **`render_front(data)` / `render_back(data)`** — map the dict's fields onto the cloze HTML template. Return `(word, front_html)` and `back_html`.
+4. **`add_to_anki(...)`** — POSTs an `addNotes` payload to AnkiConnect at `http://127.0.0.1:8765`.
 
-### Parsing model (`format_to_anki`)
+### Input contract (JSON schema)
 
-The input is free-form Markdown the LLM produced, so parsing is heuristic and line-by-line, not a real grammar. Key assumptions baked into the code:
+The LLM is prompted to emit JSON only — no Markdown, no conversational tail. This schema (mirrored in the top-of-file comment in `add_to_anki.py`) is the source of truth for the contract:
 
-- **First non-empty line** is always `單字, 定義...` (word, comma, definition). The word becomes the `{{c1::}}` cloze; the definition starts the `{{c2::}}` content.
-- **Section detection** is keyword-based via `is_new_section()` / `is_section_start()` (e.g. `同義詞`, `例句`, `常見搭配詞`). Text is normalized (whitespace stripped, lowercased) before matching, so spacing/case in headings doesn't matter.
-- **`同義詞` (synonyms)** are pulled into the front's `{{c2::}}` as a `<ul>` list; everything from the first other section onward goes to the **back**.
-- **Markdown is stripped, not rendered** — `clean_markdown()` / `clean_additional_symbols()` remove `**`, `#`, `>`, `---`. A few items are then re-bolded as HTML (`記憶錨點`, `常見搭配詞`, section headings) before being escaped.
-- **`is_conversational_ending()`** truncates the input the moment it hits an AI chit-chat tail (e.g. lines ending in `嗎？`, or phrases like `想試試看`). Everything after is discarded. Add new tail phrases here when the LLM's sign-off wording changes.
+```
+{ "word": str, "pos": str, "definition": str,
+  "synonyms":    [{ "pos": str, "words": [str, ...] }, ...],
+  "examples":    [{ "en": str, "zh": str, "mnemonic": str }, ...],
+  "collocations":[{ "phrase": str, "meaning": str }, ...] }
+```
 
-### HTML escaping gotcha
+Rendering rules baked into the code:
 
-Back lines are HTML-escaped *after* `<b>` tags are injected, so the code deliberately un-escapes `&lt;b&gt;` → `<b>` afterward (see end of `format_to_anki`). Any new HTML tag added before escaping needs the same un-escape treatment, or it will render as literal text in Anki.
+- **Front** `{{c1::word}}` = the word; `{{c2::...}}` = `pos, definition` + a `<ul>` of synonyms. A synonym group with a `pos` renders as one `<li><b>pos:</b> w1, w2</li>`; an empty `pos` renders one `<li>` per word.
+- **Back** = `例句` (each example: `en`, then `zh`, then a bolded `記憶錨點:`), then `常見搭配詞` (one `&bull;` line per collocation). Examples are separated by a blank line.
+- **Missing fields degrade gracefully** — empty arrays/strings just omit that block; no field is required except `word` (needed for the cloze and audio filename).
 
-### TTS (`generate_sapi_audio_base64`)
+### HTML escaping
 
-Audio is generated by writing a temporary PowerShell script that drives Windows SAPI5 (`System.Speech`) with the **Microsoft David Desktop** voice at `Rate = -2`, producing a WAV that's base64-encoded and attached to the note's `背面額外` field. This is Windows-only and depends on that voice being installed.
+All dynamic text goes through `esc()` (`html.escape`, quote=False); structural tags (`<b>`, `<br>`, `<ul>`, `<li>`) are concatenated as literals around the escaped values. There is **no** escape-then-unescape dance — never wrap a tag in `esc()`, and never `esc()` a string that already contains intended HTML.
+
+### TTS (`generate_audio_base64`)
+
+Primary engine is **edge-tts** (Microsoft Edge neural voices, `en-US-AvaNeural`, `rate="-10%"`), producing an **mp3** that's base64-encoded onto the note's `背面額外` field. Requires network access. On any failure it falls back to **Windows SAPI5** (`_generate_sapi_audio_base64`, Microsoft David Desktop, **wav**), which is offline/Windows-only. The function returns `(base64, ext)` so the filename extension tracks which engine was used.
 
 ## Anki coupling
 
@@ -68,4 +79,5 @@ Anki must be running with the AnkiConnect add-on listening on port 8765.
 ## Conventions
 
 - Code comments, docstrings, and `print()` output are in Traditional Chinese — match this when editing.
-- `訓練資料.txt` holds input/output examples documenting the intended parsing behavior; `out.txt` is generated by `test_examples.py`. Use these as the reference for expected formatting.
+- The JSON schema (top-of-file comment in `add_to_anki.py`, mirrored in the Architecture section above) is the contract's source of truth. If you change it, update the comment, the schema block here, and the renderers together. The renderers tolerate field aliases where the LLM has drifted (e.g. collocation meaning accepts both `meaning` and `zh`).
+- `out.txt` is generated by `test_examples.py`. `訓練資料.txt` and `提示詞範本.md` are **stale** — pre-refactor free-form Markdown examples and an outdated prompt draft; ignore them, do not treat either as authoritative.
