@@ -1,32 +1,16 @@
-=== Example 1 ===
+=== Example 1 (word=downfall) ===
 FRONT:
-{{c1::grommet}}, {{c2::名詞, 護孔接圈、金屬孔眼。通常是指鑲嵌在布料、皮革或板材孔洞邊緣的環狀零件，用來保護孔洞不被撕裂，或讓繩索、電線順利穿過而不被磨損。<br><br><b>同義詞:</b><br><ul><li>名詞: eyelet</li><li>ring</li><li>washer</li></ul>}}
+<div style="text-align: left;">{{c1::downfall}}, {{c2::名詞, 衰敗、垮台、毀滅。指一個人、組織、國家或政權從強盛走向滅亡、失敗或失去權力的過程;也可以指暴雨、暴雪。<br><br><b>同義詞:</b><br><ul><li><b>名詞:</b> ruin, collapse, failure, destruction, overthrow</li></ul>}}</div>
 BACK:
-<b>例句：</b><br>1. The canvas cover has metal grommets along the edges for the rope to pass through.<br>（這塊帆布蓋邊緣有金屬護孔接圈，可以讓繩索穿過。）<br><b>記憶錨點</b>： 想像帆布鞋上穿鞋帶的小圓金屬圈。<br>2. We used a rubber grommet to protect the wires from the sharp edges of the metal box.<br>（我們使用橡膠墊圈來保護電線，避免被金屬盒的銳利邊緣割傷。）<br><b>記憶錨點</b>： 想像保護電線的橡膠「小救生圈」。<br><b>常見用法：</b><br>• Rubber grommet (橡膠墊圈)<br>• Metal grommet (金屬孔眼)
+<div style="text-align: left;"><b>例句:</b><br>1. Greed was the main cause of the king's downfall.<br>貪婪是國王垮台的主要原因。<br><b>記憶錨點:</b> 想像一個國王雙手抱著滿滿的金幣,卻因為太重而從高高的王座上重重摔下來的畫面。<br><br>2. The company's refusal to adapt to new technology led to its downfall.<br>這家公司拒絕順應新技術,最終導致了它的衰敗。<br><b>記憶錨點:</b> 在智慧型手機興起的時代,一家堅持只做傳統按鍵手機的大工廠,最後落得關門大吉、雜草叢生的荒涼景象。<br><br><b>常見搭配詞:</b><br>&bull; bring about someone's downfall (導致某人垮台)<br>&bull; cause of the downfall (衰敗的原因)<br>&bull; sudden downfall (突然的崩潰)</div>
 
 ========================================
 
-=== Example 2 ===
+=== Example 2 (word=Venture) ===
 FRONT:
-{{c1::illustration}}, {{c2::名詞 (n.), 插圖、圖解、實例說明。指用來解釋、裝飾或澄清文字內容的圖片、圖表或例子。<br><br><b>同義詞:</b><br><ul><li>n.: picture</li><li>diagram</li><li>drawing</li><li>example</li><li>demonstration</li></ul>}}
+<div style="text-align: left;">{{c1::Venture}}, {{c2::名詞、動詞, 冒險、冒險事業;冒險進行。<br><br><b>同義詞:</b><br><ul><li><b>名詞:</b> Enterprise, Undertaking</li><li><b>動詞:</b> Risk, Dare</li></ul>}}</div>
 BACK:
-<b>例句：</b><br>1. The textbook contains a clear illustration of the human heart.<br>（這本教科書包含了一張清晰的人體心臟圖解。）<br><b>記憶錨點</b>：想像翻開生物課本，看到一張標示各部位名稱的彩色構造圖。<br>2. This story serves as a perfect illustration of the importance of teamwork.<br>（這個故事是團隊合作重要性的絕佳例證。）<br><b>記憶錨點</b>：想像在一場演講中，講者講了一個小故事來「照亮」他想表達的道理。<br><b>常見搭配詞：</b><br>1. For illustration only (僅供示意)<br>2. Technical illustration (技術圖解)<br>3. A vivid illustration (生動的例證/說明)
-
-========================================
-
-=== Example 3 ===
-FRONT:
-{{c1::delicate}}, {{c2::形容詞, 精細的；脆弱的；敏感的；棘手的。用來形容東西很容易壞、很細緻，或事情需要小心處理。<br><br><b>同義詞:</b><br><ul><li>形容詞: fragile</li><li>sensitive</li><li>形容詞: fine</li><li>gentle</li></ul>}}
-BACK:
-<b>例句：</b><br>This glass is very delicate, so handle it carefully.<br>（這個玻璃很脆弱，所以要小心拿。）<br><b>記憶錨點</b>：想像一個很薄的水晶杯，一不小心就會打破。<br>She has delicate skin that burns easily in the sun.<br>（她的皮膚很敏感，很容易被曬傷。）<br><b>記憶錨點</b>：想像皮膚像薄薄的紙，被太陽一曬就變紅。<br><b>常見搭配詞組合：</b><br>delicate skin（敏感肌膚）<br>delicate balance（微妙的平衡）<br>delicate issue（棘手／敏感的問題）
-
-========================================
-
-=== Example 4 ===
-FRONT:
-{{c1::cholesterol}}, {{c2::名詞 (Noun), 膽固醇。一種存在於人體血液與細胞中的脂肪類物質，是製造細胞膜與荷爾蒙的重要原料，但過高會增加心血管疾病風險。<br><br><b>同義詞:</b><br><ul><li>Noun: blood fat</li><li>lipid</li></ul>}}
-BACK:
-<b>例句：</b><br>1. High cholesterol levels can increase the risk of heart disease.<br>（高膽固醇水平會增加患心臟病的風險。）<br><b>記憶錨點</b>： 想像血管像水管，膽固醇就像黏在管壁上的黃色油脂，讓水流（血液）變慢。<br>2. Avocado contains healthy fats that help manage your cholesterol.<br>（酪梨含有健康的脂肪，有助於管理你的膽固醇。）<br><b>記憶錨點</b>： 想像一顆綠色的酪梨變成一面小盾牌，幫你擋住不好的膽固醇。<br><b>常見搭配詞組合：</b><br>• High/Low cholesterol (高/低膽固醇)<br>• Cholesterol level (膽固醇水平)<br>• Lower your cholesterol (降低你的膽固醇)
+<div style="text-align: left;"><b>例句:</b><br>1. Starting a new business is always a risky venture.<br>創立新事業總是一項充滿風險的冒險事業。<br><br><b>常見搭配詞:</b><br>&bull; venture capital (風險投資)</div>
 
 ========================================
 
